@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PDF Toolkit</title>
+<meta name="description" content="Merge, split, compress, sign, watermark and unlock PDFs, and convert images and spreadsheets. Works offline; files never leave your phone.">
+<meta name="theme-color" content="#EDE5D6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1917" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+<script>
+// Set theme before first paint
+try{const m=localStorage.getItem('pt.mode')||'phone';const d=m==='dark'||(m==='phone'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.mode=d?'dark':'light'}catch(e){}
+</script>
+</head>
+<body>
+<div id="app">
+ <section class="scr on" id="s-home" aria-label="Home">
+  <div class="hhead"><h1>PDF Toolkit</h1><button class="ib" id="setbtn" aria-label="Settings"><svg class="i" data-ic="gear"></svg></button></div>
+  <div class="trust"><svg class="i" data-ic="plane"></svg><span id="trustline">Works offline. Files stay on this phone.</span></div>
+  <div class="seg" id="seg" role="tablist" aria-label="Tool groups">
+   <span class="pill"></span>
+   <button role="tab" aria-selected="true" data-tab="pdf" id="tab-pdf">PDF Tools</button>
+   <button role="tab" aria-selected="false" data-tab="conv" id="tab-conv">Convert</button>
+  </div>
+  <div class="body" id="homebody"><div class="slips" id="slips" role="tabpanel"></div></div>
+  <div class="foot"><button class="pri ink" id="addbtn"><svg class="i" data-ic="plus"></svg>Add file</button></div>
+ </section>
+
+</div>
+
+<div class="dim" id="dim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" tabindex="-1"><div class="grab"></div><div id="sheet-body"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-msg"></span><button id="toast-act">Undo</button></div>
+<input type="file" id="picker" class="sr" tabindex="-1" aria-hidden="true">
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
